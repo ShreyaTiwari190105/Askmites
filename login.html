@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="login.css">
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <meta name="google-signin-client_id" content="YOUR_CLIENT_ID.apps.googleusercontent.com">
+    <style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background:rgba(7, 31, 139, 0.8);
+        margin: 0;
+      }
+  
+      /* Logo Container */
+      .logo-container {
+        position: relative;
+      }
+  
+      /* SVG Styling */
+      svg {
+        width: 300px;
+        height: auto;
+      }
+  
+      /* Text Styling */
+      .logo-text {
+        font-family: 'Arial', sans-serif;
+        font-size: 100px;
+        font-weight: bold;
+        fill: url(#gradient);
+      }
+  
+      /* Glow Effect Animation */
+      .glow {
+        animation: glow 2s infinite alternate ease-in-out;
+      }
+  
+      @keyframes glow {
+        from {
+          filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.8));
+        }
+        to {
+          filter: drop-shadow(0 0 15px rgba(102, 126, 234, 1));
+        }
+      }
+    </style>
+  </head>
+  <!-- up is animation code -->
+    <div class="logo-container">
+      <svg viewBox="0 0 500 150">
+        <defs>
+          <!-- Gradient for the text -->
+          <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#667eea"/>
+            <stop offset="100%" stop-color="#ff758c"/>
+          </linearGradient>
+        </defs>
+  
+        <!-- Speech Bubble -->
+        <path class="glow" d="M50,80 Q20,50 50,20 Q80,-10 150,20 Q220,50 150,80 Q140,90 130,100 L135,80" fill="none" stroke="url(#gradient)" stroke-width="8" />
+  
+        <!-- "askmites" Text -->
+        <text x="50%" y="100" text-anchor="middle" class="logo-text">
+          askmites
+        </text>
+      </svg>
+    </div>
+</head>
+<body onload="onLoad()">
+  <div class="x">
+    <canvas id="threeCanvas"></canvas>
+    <div class="login-container">
+            <form id="loginForm">
+                <h2><u><b>LOGIN</b></u></h2>
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Login</button>
+                <p id="error-message" class="error-message"></p>
+            </form>
+            <div class="g-signin2" data-onsuccess="onSignIn"></div>
+        </div>
+    </div>
+    <script src="login.js"></script>
+    <script src="login.js"></script> 
+</body>
+</html>
